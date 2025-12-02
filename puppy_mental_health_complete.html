@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puppy's Mental Health Playground</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Reset & Base */
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    font-family:'Roboto', sans-serif; line-height:1.6; background: linear-gradient(120deg, #ffecd2, #fcb69f, #ffe0e0);
+    background-size: 400% 400%;
+    animation: gradientBG 20s ease infinite;
+    color:#333; overflow-x:hidden;
+    scroll-behavior: smooth;
+}
+@keyframes gradientBG { 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;} }
+
+/* Header */
+header {
+    background-color: #ff6f61;
+    color:white;
+    padding:20px 0;
+    text-align:center;
+    border-bottom-left-radius: 50px;
+    border-bottom-right-radius: 50px;
+    position: relative;
+}
+header h1 { font-size:2.8rem; margin-bottom:10px; text-shadow: 2px 2px 8px #000; }
+header p { font-size:1.3rem; }
+
+/* Navigation */
+nav {
+    display:flex;
+    justify-content:center;
+    padding:10px 0;
+    flex-wrap:wrap;
+    gap:10px;
+    position: sticky;
+    top:0;
+    background-color: rgba(255,111,97,0.9);
+    z-index:1000;
+}
+nav a {
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    padding:10px 20px;
+    border-radius:20px;
+    transition: all 0.3s;
+    background-color: rgba(255,255,255,0.2);
+}
+nav a:hover { background-color:white; color:#ff6f61; transform:scale(1.1); }
+
+/* Hero */
+.hero {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:50px 20px;
+    background-image: url('https://images.unsplash.com/photo-1601758123927-40d1b16bdbb6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080&q=80');
+    background-size:cover;
+    background-position:center;
+    color:white;
+    text-align:center;
+    border-radius:25px;
+    margin:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    position: relative;
+}
+.hero h2 { font-size:3rem; margin-bottom:20px; text-shadow: 3px 3px 10px #000; }
+.hero p { font-size:1.2rem; max-width:600px; text-shadow:2px 2px 6px #000; }
+
+/* Floating Puppies */
+.floating-puppy {
+    position:absolute;
+    font-size:50px;
+    animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg);}
+    50% { transform: translateY(-30px) rotate(15deg);}
+    100% { transform: translateY(0) rotate(0deg);}
+}
+
+/* Sections */
+section { padding:50px 20px; max-width:1200px; margin:auto; position: relative; }
+section h2 { text-align:center; font-size:2.5rem; margin-bottom:30px; color:#ff6f61; text-shadow: 1px 1px 3px #fff;}
+section p { text-align:center; max-width:800px; margin:10px auto 30px auto; }
+
+/* Tips Grid */
+.tips { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:20px; }
+.tip-card {
+    background-color:#fff3e0;
+    padding:20px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position:relative;
+    overflow:hidden;
+    cursor:pointer;
+}
+.tip-card:hover { transform:translateY(-10px) scale(1.05); box-shadow:0 12px 20px rgba(0,0,0,0.3); }
+.tip-card img { width:100%; height:180px; object-fit:cover; border-radius:15px; margin-bottom:15px; transition: transform 0.5s; }
+.tip-card:hover img { transform: scale(1.1); }
+.tip-card h3 { color:#ff6f61; margin-bottom:10px; font-size:1.2rem; }
+
+/* Slideshow */
+.slideshow-container { position: relative; max-width: 1000px; margin: auto; overflow: hidden; border-radius: 25px; box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+.slide { display: none; cursor:pointer; position:relative; }
+.slide img { width:100%; height:500px; object-fit:cover; border-radius:25px; }
+.fade { animation: fadeEffect 1s; }
+@keyframes fadeEffect { from {opacity:0.4} to {opacity:1} }
+.prev, .next { cursor: pointer; position: absolute; top: 50%; width: auto; padding: 16px; margin-top:-22px; color: white; font-weight: bold; font-size: 24px; transition: 0.3s; border-radius: 0 50px 50px 0; user-select: none; background-color: rgba(0,0,0,0.5); z-index:10; }
+.next { right:0; border-radius:50px 0 0 50px; }
+.prev:hover, .next:hover { background-color: rgba(0,0,0,0.8); }
+
+/* Quiz Section */
+.quiz-container { background-color:#fff3e0; padding:20px; border-radius:25px; max-width:650px; margin:auto; box-shadow:0 4px 12px rgba(0,0,0,0.15); }
+.quiz-container h3 { color:#ff6f61; margin-bottom:15px; display:flex; align-items:center; gap:8px; }
+.quiz-container h3::before { content:"🐶"; }
+.quiz-container label { display:block; margin-bottom:10px; cursor:pointer; transition: transform 0.2s; }
+.quiz-container label:hover { transform: scale(1.05); }
+.quiz-container button { margin-top:15px; padding:12px 25px; border:none; background-color:#ff6f61; color:white; font-weight:bold; border-radius:25px; cursor:pointer; transition:0.3s; }
+.quiz-container button:hover { background-color:#ff9a78; transform:scale(1.1); }
+
+/* Footer */
+footer { background-color:#ff6f61; color:white; text-align:center; padding:25px 0; margin-top:30px; border-top-left-radius:50px; border-top-right-radius:50px; text-shadow:1px 1px 3px #000; }
+
+/* Contact Info */
+.contact-info { margin-top:20px; }
+.contact-info p { margin:5px 0; }
+.contact-info a { color:white; text-decoration:none; font-weight:bold; }
+
+/* Paw prints */
+.paw { position:absolute; font-size:30px; pointer-events:none; animation: fadeOut 2s forwards; }
+@keyframes fadeOut { 0% { opacity:1; transform:translateY(0) scale(1);} 100% { opacity:0; transform:translateY(-50px) scale(0.5);} }
+
+/* Floating Chatbot */
+#chatbot-btn { position:fixed; bottom:20px; right:20px; background-color:#ff6f61; color:white; border:none; border-radius:50px; padding:15px 20px; font-size:18px; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,0.2); z-index:1000; transition: transform 0.3s, background-color 0.3s; }
+#chatbot-btn:hover { transform:scale(1.1); background-color:#ff9a78; }
+
+/* Chatbot Popup */
+#chatbot-popup { display:none; position:fixed; bottom:80px; right:20px; width:320px; max-width:90%; background-color:#fff3e0; border-radius:25px; box-shadow:0 4px 15px rgba(0,0,0,0.2); padding:15px; z-index:1000; max-height:400px; }
+#chatbot-popup h4 { margin-bottom:10px; color:#ff6f61; text-align:center; }
+#chat-messages { max-height:250px; overflow-y:auto; margin-bottom:10px; }
+#chatbot-popup .chat-message { background-color:#ffd6b3; padding:8px 12px; margin:5px 0; border-radius:15px; animation: chatAppear 0.5s ease; }
+@keyframes chatAppear { 0%{opacity:0; transform:translateX(50px);} 100%{opacity:1; transform:translateX(0);} }
+#chat-input { width:100%; padding:8px; border-radius:15px; border:1px solid #ccc; margin-top:5px; font-family:'Roboto', sans-serif; }
+
+/* Tip Popup */
+#tip-popup { display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background-color:#fff3e0; padding:30px; border-radius:25px; box-shadow:0 10px 30px rgba(0,0,0,0.4); z-index:2000; max-width:400px; text-align:center; }
+#tip-popup p { font-size:1.2rem; color:#333; margin-bottom:20px; }
+#tip-popup button { padding:10px 20px; border:none; background-color:#ff6f61; color:white; border-radius:15px; cursor:pointer; font-weight:bold; transition:0.3s; }
+#tip-popup button:hover { background-color:#ff9a78; transform:scale(1.05); }
+
+/* Responsive */
+@media(max-width:768px){ 
+    .hero h2 { font-size:2rem; } 
+    nav a { padding:8px 15px; font-size:0.9rem; }
+    header h1 { font-size:2rem; }
+    .floating-puppy { font-size:35px; }
+    .slide img { height:300px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <h1>Puppy's Mental Health Playground</h1>
+    <p>Interactive tips, quizzes, and puppy fun for mental well-being</p>
+    <span class="floating-puppy" style="top:10px; left:10%;">🐕</span>
+    <span class="floating-puppy" style="top:50px; right:10%; animation-delay:2s;">🐶</span>
+    <span class="floating-puppy" style="top:100px; left:40%; animation-delay:4s;">🦮</span>
+</header>
+
+<!-- Navigation -->
+<nav>
+    <a href="#tips">Tips</a>
+    <a href="#slideshow">Gallery</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+    <h2>Understanding Your Puppy's Emotions</h2>
+    <p>Mental health is just as important as physical health for puppies. Learn how to support their emotional well-being.</p>
+</div>
+
+<!-- Tips Section -->
+<section id="tips">
+    <h2>10 Tips for a Happy Puppy</h2>
+    <div class="tips">
+        <div class="tip-card" data-tip="Playtime reduces stress and keeps puppies happy!">
+            <img src="https://media.giphy.com/media/26xBJDjN6Wv5d7Ais/giphy.gif" alt="Playtime Puppy">
+            <h3>🐾 Play and Exercise</h3>
+            <p>Regular playtime reduces stress and keeps puppies healthy.</p>
+        </div>
+        <div class="tip-card" data-tip="Cuddling builds trust and emotional stability!">
+            <img src="https://media.giphy.com/media/l4FGuhL4U2WyjdkaY/giphy.gif" alt="Cuddly Puppy">
+            <h3>❤️ Affection & Bonding</h3>
+            <p>Spending quality time builds trust and emotional stability.</p>
+        </div>
+        <div class="tip-card" data-tip="Puzzle toys and training keep your puppy's mind sharp!">
+            <img src="https://media.giphy.com/media/3oKIPwoeGErMmaI43C/giphy.gif" alt="Puzzle Puppy">
+            <h3>🧩 Mental Stimulation</h3>
+            <p>Puzzle toys and training keep their mind sharp.</p>
+        </div>
+        <div class="tip-card" data-tip="Daily walks give exercise and fresh air!">
+            <img src="https://media.giphy.com/media/3o6ZsV3R9n9tTgL4C0/giphy.gif" alt="Walking Puppy">
+            <h3>🚶‍♂️ Daily Walks</h3>
+            <p>Daily walks give fresh air, exercise, and reduce anxiety.</p>
+        </div>
+        <div class="tip-card" data-tip="Reward your puppy with healthy treats to encourage good behavior!">
+            <img src="https://media.giphy.com/media/l0MYB8Ory7Hqefo9a/giphy.gif" alt="Treat Puppy">
+            <h3>🍖 Healthy Treats</h3>
+            <p>Reward your puppy with healthy treats to encourage good behavior.</p>
+        </div>
+        <div class="tip-card" data-tip="Socialize your puppy safely with friends and other pets!">
+            <img src="https://media.giphy.com/media/3oEjI6SIIHBdRxXI40/giphy.gif" alt="Socializing Puppy">
+            <h3>🐕 Socialization</h3>
+            <p>Introduce your puppy to friends and other pets safely.</p>
+        </div>
+        <div class="tip-card" data-tip="Ensure your puppy gets plenty of sleep!">
+            <img src="https://media.giphy.com/media/5xaOcLTdF6aWjXkY8A0/giphy.gif" alt="Nap Puppy">
+            <h3>💤 Proper Rest</h3>
+            <p>Puppies need plenty of sleep to stay healthy and happy.</p>
+        </div>
+        <div class="tip-card" data-tip="Regular grooming improves comfort and hygiene!">
+            <img src="https://media.giphy.com/media/3oEduXy8v0yl7YqYDy/giphy.gif" alt="Grooming Puppy">
+            <h3>✂️ Regular Grooming</h3>
+            <p>Brushing and baths improve comfort and hygiene.</p>
+        </div>
+        <div class="tip-card" data-tip="Use positive reinforcement for training!">
+            <img src="https://media.giphy.com/media/26BRuo6sLetdllPAQ/giphy.gif" alt="Training Puppy">
+            <h3>🎓 Positive Training</h3>
+            <p>Use positive reinforcement for commands and habits.</p>
+        </div>
+        <div class="tip-card" data-tip="Show love every day to strengthen your bond!">
+            <img src="https://media.giphy.com/media/3o6Zt481isNVuQI1l6/giphy.gif" alt="Love Puppy">
+            <h3>💕 Show Love Daily</h3>
+            <p>Give hugs, pets, and attention every day to strengthen your bond.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Slideshow Section -->
+<section id="slideshow">
+    <h2>Fun Puppy GIF Slideshow</h2>
+    <div class="slideshow-container">
+        <div class="slide fade" data-tip="Playtime reduces stress!"><img src="https://media.giphy.com/media/26xBJDjN6Wv5d7Ais/giphy.gif" alt="Playful Puppy"></div>
+        <div class="slide fade" data-tip="Cuddling builds trust!"><img src="https://media.giphy.com/media/l4FGuhL4U2WyjdkaY/giphy.gif" alt="Cuddly Puppy"></div>
+        <div class="slide fade" data-tip="Puzzle toys stimulate the mind!"><img src="https://media.giphy.com/media/3oKIPwoeGErMmaI43C/giphy.gif" alt="Puzzle Puppy"></div>
+        <div class="slide fade" data-tip="Daily walks keep your puppy happy!"><img src="https://media.giphy.com/media/3o6ZsV3R9n9tTgL4C0/giphy.gif" alt="Walking Puppy"></div>
+        <div class="slide fade" data-tip="Healthy treats encourage good behavior!"><img src="https://media.giphy.com/media/l0MYB8Ory7Hqefo9a/giphy.gif" alt="Treat Puppy"></div>
+        <a class="prev" onclick="plusSlides(-1)">❮</a>
+        <a class="next" onclick="plusSlides(1)">❯</a>
+    </div>
+</section>
+
+<!-- Quiz Section -->
+<section id="quiz">
+    <h2>Interactive Puppy Mental Health Quiz</h2>
+    <div class="quiz-container">
+        <h3>Does your puppy show signs of stress?</h3>
+        <label><input type="radio" name="stress" value="yes"> Yes, often</label>
+        <label><input type="radio" name="stress" value="sometimes"> Sometimes</label>
+        <label><input type="radio" name="stress" value="no"> No, never</label>
+        <button onclick="checkQuiz()">Check Advice</button>
+        <p id="quiz-result" style="margin-top:15px; font-weight:bold;"></p>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+    <h2>Contact Me</h2>
+    <p>If you want more tips or guidance, feel free to contact me:</p>
+    <div class="contact-info">
+        <p>Email: <a href="mailto:yuvashankarysivaraj@gmail.com">yuvashankarysivaraj@gmail.com</a></p>
+        <p>Phone: <a href="tel:+601133088151">+6011 3308 8151</a></p>
+        <p>Instagram: <a href="https://www.instagram.com/yuva_shankary?igsh=cXpvZ2s1Y2k5YnUy&utm_source=qr" target="_blank">@yuva_shankary</a></p>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2025 Puppy's Mental Health | Designed with love for our furry friends 🐶</p>
+</footer>
+
+<!-- Floating Chatbot -->
+<button id="chatbot-btn">🐶 Puppy Helper</button>
+<div id="chatbot-popup">
+    <h4>Puppy Mental Health Tips</h4>
+    <div id="chat-messages"></div>
+    <input type="text" id="chat-input" placeholder="Ask about puppies...">
+</div>
+
+<!-- Tip Popup -->
+<div id="tip-popup">
+    <p id="tip-text"></p>
+    <button onclick="closeTipPopup()">Got it! 🐾</button>
+</div>
+
+<script>
+// Quiz
+function checkQuiz(){
+    let answers = document.getElementsByName('stress');
+    let selected = '';
+    for(let a of answers){ if(a.checked){ selected=a.value; } }
+    let result = document.getElementById('quiz-result');
+    if(!selected){ 
+        result.textContent="Please select an option."; 
+        result.style.color="#ff6f61"; 
+        return; 
+    }
+    if(selected==='yes'){ 
+        result.textContent="🐕 Try more play, cuddles, and mental stimulation for your puppy!"; 
+        result.style.color="#d32f2f";
+    }
+    else if(selected==='sometimes'){ 
+        result.textContent="⚠️ Keep observing and provide regular fun and affection!"; 
+        result.style.color="#f57c00";
+    }
+    else{ 
+        result.textContent="✅ Great! Keep up the fun and loving environment!"; 
+        result.style.color="#388e3c";
+    }
+}
+
+// Slideshow
+let slideIndex = 0;
+showSlides();
+
+function plusSlides(n){ 
+    slideIndex += n - 1;
+    showSlides(); 
+}
+
+function showSlides(){
+    let slides = document.getElementsByClassName("slide");
+    if(slides.length === 0) return;
+    for(let i=0; i<slides.length; i++){ 
+        slides[i].style.display="none"; 
+    }
+    slideIndex++;
+    if(slideIndex > slides.length){ slideIndex=1; }
+    if(slideIndex < 1){ slideIndex = slides.length; }
+    slides[slideIndex-1].style.display="block";
+    setTimeout(showSlides, 5000);
+}
+
+// Tip Cards Click
+document.querySelectorAll('.tip-card').forEach(card => {
+    card.addEventListener('click', function(){
+        const tip = this.getAttribute('data-tip');
+        showTipPopup(tip);
+    });
+});
+
+// Slideshow Click
+document.querySelectorAll('.slide').forEach(slide => {
+    slide.addEventListener('click', function(){
+        const tip = this.getAttribute('data-tip');
+        showTipPopup(tip);
+    });
+});
+
+function showTipPopup(tip){
+    document.getElementById('tip-text').textContent = '🐶 ' + tip;
+    document.getElementById('tip-popup').style.display = 'block';
+}
+
+function closeTipPopup(){
+    document.getElementById('tip-popup').style.display = 'none';
+}
+
+// Chatbot
+const chatbotBtn = document.getElementById('chatbot-btn');
+const chatbotPopup = document.getElementById('chatbot-popup');
+const chatMessages = document.getElementById('chat-messages');
+const chatInput = document.getElementById('chat-input');
+
+const puppyTips = [
+    "🐾 Playtime reduces stress!",
+    "🐾 Give your puppy plenty of cuddles.",
+    "🐾 Daily walks keep them happy and healthy.",
+    "🐾 Mental stimulation is important - use puzzle toys.",
+    "🐾 Reward good behavior with healthy treats.",
+    "🐾 Socialize them safely with friends and other pets.",
+    "🐾 Make sure your puppy sleeps enough.",
+    "🐾 Regular grooming improves comfort and hygiene.",
+    "🐾 Train with positive reinforcement.",
+    "🐾 Show love every day!"
+];
+
+chatbotBtn.addEventListener('click', () => { 
+    chatbotPopup.style.display = chatbotPopup.style.display === 'block' ? 'none' : 'block'; 
+});
+
+chatInput.addEventListener('keypress', function(e){
+    if(e.key === 'Enter' && chatInput.value.trim() !== ''){
+        let userMsg = chatInput.value; 
+        chatInput.value = '';
+        
+        let msgDiv = document.createElement('div'); 
+        msgDiv.className = 'chat-message'; 
+        msgDiv.style.backgroundColor = "#ffb07c";
+        msgDiv.textContent = "You: " + userMsg;
+        chatMessages.appendChild(msgDiv);
+        
+        setTimeout(() => {
+            let botMsgDiv = document.createElement('div'); 
+            botMsgDiv.className = 'chat-message';
+            botMsgDiv.textContent = "Puppy Helper: " + puppyTips[Math.floor(Math.random() * puppyTips.length)];
+            chatMessages.appendChild(botMsgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }, 500);
+        
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+});
+
+// Close chatbot when clicking outside
+document.addEventListener('click', (e) => {
+    if(!chatbotBtn.contains(e.target) && !chatbotPopup.contains(e.target)){
+        chatbotPopup.style.display = 'none';
+    }
+});
+
+// Paw prints on click
+document.body.addEventListener('click', e => {
+    let paw = document.createElement('div');
+    paw.className = 'paw'; 
+    paw.style.left = e.pageX + 'px'; 
+    paw.style.top = e.pageY + 'px'; 
+    paw.textContent = '🐾';
+    document.body.appendChild(paw);
+    setTimeout(() => paw.remove(), 2000);
+});
+</script>
+</body>
+</html>
